@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Мои брони — Звёздный приют</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="#1b2230" stroke="#4a72d8" stroke-width="2"/>
+          <path d="M23 10a10 10 0 1 0 7 17 8 8 0 1 1-7-17Z" fill="#e0b84c"/>
+        </svg>
+        <span>
+          <span class="brand__title">Звёздный приют</span>
+          <span class="brand__tagline">Ночи под тёмным небом</span>
+        </span>
+      </a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Открыть меню">
+      <label class="nav-burger" for="nav-toggle" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </label>
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="catalog.html">Каталог площадок</a></li>
+          <li><a class="nav__link" href="index.html#how-it-works">Как это работает</a></li>
+        </ul>
+        <div class="nav__actions" id="header-auth">
+          <a class="drafts-pill" href="booking.html">
+            <span>Мои брони</span>
+            <span class="drafts-pill__count" id="drafts-count">0</span>
+          </a>
+          <a class="btn btn--secondary" href="login.html">Войти</a>
+          <a class="btn btn--primary" href="registration.html">Регистрация</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <h1>Мои брони</h1>
+
+    <div class="status-filters" id="status-filters" role="group" aria-label="Фильтр по статусу">
+      <button type="button" class="btn btn--primary" data-status="all">Все</button>
+      <button type="button" class="btn btn--secondary" data-status="pending">Ожидает подтверждения</button>
+      <button type="button" class="btn btn--secondary" data-status="confirmed">Подтверждена</button>
+      <button type="button" class="btn btn--secondary" data-status="cancelled">Отменена</button>
+      <button type="button" class="btn btn--secondary" data-status="completed">Завершена</button>
+    </div>
+
+    <div class="state-box" id="bookings-empty" hidden>
+      <h2>Брони не найдены</h2>
+      <p>Для выбранного статуса пока нет записей.</p>
+      <a class="btn btn--primary" href="catalog.html">Перейти в каталог</a>
+    </div>
+
+    <div class="booking-list" id="bookings-list"></div>
+  </main>
+
+  <dialog class="modal" id="details-dialog" aria-labelledby="details-title">
+    <div class="modal__head">
+      <h2 id="details-title" style="margin: 0; font-size: 1.25rem;">Детали брони</h2>
+      <button type="button" class="btn btn--text" id="details-close" aria-label="Закрыть">✕</button>
+    </div>
+    <div class="modal__body" id="details-body"></div>
+    <div class="modal__foot" id="details-footer">
+      <button type="button" class="btn btn--danger" id="btn-cancel-booking">Отменить</button>
+      <button type="button" class="btn btn--primary" id="btn-pay-booking">Оплатить</button>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="cancel-dialog" aria-labelledby="cancel-title">
+    <div class="modal__head">
+      <h2 id="cancel-title" style="margin: 0; font-size: 1.25rem;">Отмена брони</h2>
+      <button type="button" class="btn btn--text" id="cancel-close" aria-label="Закрыть">✕</button>
+    </div>
+    <form id="cancel-form">
+      <div class="modal__body">
+        <div class="field">
+          <label class="field__label" for="cancel-reason">Причина отмены (минимум 5 символов)</label>
+          <textarea class="field__input" id="cancel-reason" rows="3" required minlength="5" placeholder="Укажите причину отмены"></textarea>
+          <span class="field__error" id="cancel-reason-error"></span>
+        </div>
+      </div>
+      <div class="modal__foot">
+        <button type="button" class="btn btn--secondary" id="cancel-dismiss">Назад</button>
+        <button type="submit" class="btn btn--danger">Подтвердить отмену</button>
+      </div>
+    </form>
+  </dialog>
+
+  <footer class="footer">
+    <div class="container footer__bottom">
+      <span>© 2026–2027 «Звёздный приют»</span>
+      <a href="catalog.html">Каталог площадок</a>
+    </div>
+  </footer>
+</body>
+</html>

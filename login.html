@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход — Звёздный приют</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="#1b2230" stroke="#4a72d8" stroke-width="2"/>
+          <path d="M23 10a10 10 0 1 0 7 17 8 8 0 1 1-7-17Z" fill="#e0b84c"/>
+        </svg>
+        <span>
+          <span class="brand__title">Звёздный приют</span>
+          <span class="brand__tagline">Ночи под тёмным небом</span>
+        </span>
+      </a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Открыть меню">
+      <label class="nav-burger" for="nav-toggle" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </label>
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="catalog.html">Каталог площадок</a></li>
+          <li><a class="nav__link" href="index.html#how-it-works">Как это работает</a></li>
+        </ul>
+        <div class="nav__actions" id="header-auth">
+          <a class="drafts-pill" href="booking.html">
+            <span>Мои брони</span>
+            <span class="drafts-pill__count" id="drafts-count">0</span>
+          </a>
+          <a class="btn btn--secondary" href="login.html" aria-current="page">Войти</a>
+          <a class="btn btn--primary" href="registration.html">Регистрация</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div class="auth-card">
+      <h1 style="margin: 0;">Вход</h1>
+
+      <div class="form-alert" id="login-error" role="alert" hidden>
+        Неверный e-mail или пароль
+      </div>
+
+      <div class="toast toast--success" id="login-success" role="status" hidden>
+        Регистрация прошла успешно. Теперь можно войти.
+      </div>
+
+      <form id="login-form" novalidate style="display: grid; gap: 12px;">
+        <div class="field">
+          <label class="field__label" for="login-email">E-mail</label>
+          <input class="field__input" id="login-email" name="email" type="email" required placeholder="demo@example.com" aria-describedby="login-email-error">
+          <span class="field__error" id="login-email-error"></span>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="login-password">Пароль</label>
+          <input class="field__input" id="login-password" name="password" type="password" required placeholder="Введите пароль" aria-describedby="login-password-error">
+          <span class="field__error" id="login-password-error"></span>
+        </div>
+
+        <button class="btn btn--primary" type="submit">Войти</button>
+      </form>
+
+      <a class="btn btn--secondary" href="registration.html">Нет аккаунта? Регистрация</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__bottom">
+      <span>© 2026–2027 «Звёздный приют»</span>
+      <a href="index.html">На главную</a>
+    </div>
+  </footer>
+</body>
+</html>

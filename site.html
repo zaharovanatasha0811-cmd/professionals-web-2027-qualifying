@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Площадка — Звёздный приют</title>
+  <script type="module" src="js/pages/site.js" defer></script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html">
+        <span>
+          <span class="brand__title">Звёздный приют</span>
+        </span>
+      </a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Открыть меню">
+      <label class="nav-burger" for="nav-toggle" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </label>
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="catalog.html">Каталог площадок</a></li>
+          <li><a class="nav__link" href="index.html#how-it-works">Как это работает</a></li>
+        </ul>
+        <div class="nav__actions" id="header-auth">
+          <a class="drafts-pill" href="booking.html">
+            <span>Мои брони</span>
+            <span class="drafts-pill__count" id="drafts-count">0</span>
+          </a>
+          <a class="btn btn--secondary" href="login.html">Войти</a>
+          <a class="btn btn--primary" href="registration.html">Регистрация</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <nav aria-label="Хлебные крошки">
+      <ol class="breadcrumbs">
+        <li><a href="index.html">Главная</a> /</li>
+        <li><a href="catalog.html">Каталог</a> /</li>
+        <li aria-current="page" id="breadcrumb-title">Обсерватория «Седло»</li>
+      </ol>
+    </nav>
+
+    <div class="site-head">
+      <div>
+        <h1 id="site-title" style="margin-bottom: 4px;">Обсерватория «Седло»</h1>
+        <p id="site-region" style="margin: 0; color: var(--color-text-muted);">Карачаево-Черкесия</p>
+      </div>
+      <span class="badge badge--bortle-2" id="site-bortle">Бортль 2</span>
+    </div>
+
+    <section id="gallery" aria-label="Галерея">
+      <div class="gallery-grid" id="site-gallery">
+        <a class="gallery-item" href="#photo-1"><img class="gallery-item__img" src="media/images/sedlo-1.jpg" alt="Фото 1" width="400" height="300"></a>
+        <a class="gallery-item" href="#photo-2"><img class="gallery-item__img" src="media/images/sedlo-2.jpg" alt="Фото 2" width="400" height="300"></a>
+        <a class="gallery-item" href="#photo-3"><img class="gallery-item__img" src="media/images/sedlo-3.jpg" alt="Фото 3" width="400" height="300" loading="lazy"></a>
+        <a class="gallery-item" href="#photo-4"><img class="gallery-item__img" src="media/images/sedlo-4.jpg" alt="Фото 4" width="400" height="300" loading="lazy"></a>
+      </div>
+      <div id="site-lightboxes">
+        <div class="lightbox" id="photo-1">
+          <div class="lightbox__content">
+            <a class="btn btn--secondary lightbox__close" href="#gallery" aria-label="Закрыть">✕</a>
+            <img class="lightbox__img" src="media/images/sedlo-1.jpg" alt="Увеличенное фото 1" width="900" height="600" loading="lazy">
+          </div>
+        </div>
+        <div class="lightbox" id="photo-2">
+          <div class="lightbox__content">
+            <a class="btn btn--secondary lightbox__close" href="#gallery" aria-label="Закрыть">✕</a>
+            <img class="lightbox__img" src="media/images/sedlo-2.jpg" alt="Увеличенное фото 2" width="900" height="600" loading="lazy">
+          </div>
+        </div>
+        <div class="lightbox" id="photo-3">
+          <div class="lightbox__content">
+            <a class="btn btn--secondary lightbox__close" href="#gallery" aria-label="Закрыть">✕</a>
+            <img class="lightbox__img" src="media/images/sedlo-3.jpg" alt="Увеличенное фото 3" width="900" height="600" loading="lazy">
+          </div>
+        </div>
+        <div class="lightbox" id="photo-4">
+          <div class="lightbox__content">
+            <a class="btn btn--secondary lightbox__close" href="#gallery" aria-label="Закрыть">✕</a>
+            <img class="lightbox__img" src="media/images/sedlo-4.jpg" alt="Увеличенное фото 4" width="900" height="600" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="site-layout">
+      <div>
+        <section>
+          <h2>Описание</h2>
+          <p id="site-description">Между двумя вершинами стоит дом с раздвижной крышей.</p>
+        </section>
+
+        <section>
+          <h2>Характеристики</h2>
+          <table class="data-table">
+            <tbody id="site-specs">
+              <tr><th>Координаты</th><td>43.6752, 41.4526</td></tr>
+              <tr><th>Высота</th><td>2100 м</td></tr>
+              <tr><th>Класс неба</th><td>2</td></tr>
+              <tr><th>Ясных ночей в году</th><td>156</td></tr>
+              <tr><th>Температура</th><td>−24 °C … +21 °C</td></tr>
+              <tr><th>Вместимость</th><td>до 6 гостей</td></tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section>
+          <h2>Оборудование</h2>
+          <div id="site-equipment">
+            <table class="data-table equipment-table">
+              <thead>
+                <tr>
+                  <th>Телескоп</th>
+                  <th>Апертура</th>
+                  <th>Фокусное расстояние</th>
+                  <th>Аренда / ночь</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td data-label="Телескоп">Телескоп Добсона 200/1200</td>
+                  <td data-label="Апертура">200 мм</td>
+                  <td data-label="Фокусное расстояние">1200 мм</td>
+                  <td data-label="Аренда / ночь">1 200 ₽</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section>
+          <h2>Что видно в этом сезоне</h2>
+          <div class="tabs">
+            <input class="tabs__radio" type="radio" name="season-tabs" id="tab-spring" checked>
+            <input class="tabs__radio" type="radio" name="season-tabs" id="tab-summer">
+            <input class="tabs__radio" type="radio" name="season-tabs" id="tab-autumn">
+            <div class="tabs__nav">
+              <label class="tabs__label" for="tab-spring">Весна</label>
+              <label class="tabs__label" for="tab-summer">Лето</label>
+              <label class="tabs__label" for="tab-autumn">Осень и зима</label>
+            </div>
+            <div class="tabs__panel tabs__panel--spring" id="season-spring">
+              <ul><li>Триплет Льва</li><li>Галактика Водоворот (M51)</li></ul>
+            </div>
+            <div class="tabs__panel tabs__panel--summer" id="season-summer">
+              <ul><li>Туманность Лагуна (M8)</li><li>Звёздные облака Стрельца</li></ul>
+            </div>
+            <div class="tabs__panel tabs__panel--autumn" id="season-autumn">
+              <ul><li>Туманность Ориона (M42)</li><li>Плеяды (M45)</li></ul>
+            </div>
+          </div>
+        </section>
+
+        <section>
+          <h2>Календарь выбора дат</h2>
+          <div class="calendar" id="site-calendar">
+            <div class="calendar__head">
+              <button type="button" class="btn btn--secondary" id="cal-prev" aria-label="Предыдущий месяц">←</button>
+              <strong id="cal-month-label">Январь 2027</strong>
+              <button type="button" class="btn btn--secondary" id="cal-next" aria-label="Следующий месяц">→</button>
+            </div>
+            <div class="calendar__grid" id="cal-grid" role="grid" aria-label="Календарь"></div>
+          </div>
+        </section>
+      </div>
+
+      <aside class="site-sidebar">
+        <h2 style="margin: 0;">Бронирование</h2>
+        <form id="booking-form" novalidate style="display: grid; gap: 12px;">
+          <div class="field">
+            <label class="field__label" for="check-in">Дата заезда</label>
+            <input class="field__input" id="check-in" name="checkIn" type="date" required>
+            <span class="field__error" id="check-in-error"></span>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="nights">Количество ночей</label>
+            <input class="field__input" id="nights" name="nights" type="number" min="1" max="7" value="2" required>
+            <span class="field__error" id="nights-error"></span>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="guests">Количество гостей</label>
+            <input class="field__input" id="guests" name="guests" type="number" min="1" max="6" value="2" required>
+            <span class="field__error" id="guests-error"></span>
+          </div>
+
+          <fieldset class="filters-panel__group">
+            <legend class="field__label">Дополнительные услуги</legend>
+            <label class="choice" id="extra-telescope-label">
+              <input type="checkbox" id="extra-telescope" name="telescope">
+              <span id="extra-telescope-text">Аренда телескопа</span>
+            </label>
+            <label class="choice">
+              <input type="checkbox" id="extra-guide" name="guide">
+              <span>Гид-астроном (3 000 ₽)</span>
+            </label>
+            <label class="choice">
+              <input type="checkbox" id="extra-transfer" name="transfer">
+              <span>Трансфер (800 ₽ / гость)</span>
+            </label>
+          </fieldset>
+
+          <div class="price-breakdown" id="price-breakdown">
+            <div class="price-breakdown__row"><span>Проживание</span><span>—</span></div>
+            <div class="price-breakdown__row price-breakdown__total"><span>Итого</span><span>—</span></div>
+          </div>
+
+          <button class="btn btn--primary" type="submit" id="add-draft-btn">Добавить в бронь</button>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__bottom">
+      <span>© 2026–2027 «Звёздный приют»</span>
+      <a href="catalog.html">Вернуться в каталог</a>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Регистрация — Звёздный приют</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="#1b2230" stroke="#4a72d8" stroke-width="2"/>
+          <path d="M23 10a10 10 0 1 0 7 17 8 8 0 1 1-7-17Z" fill="#e0b84c"/>
+        </svg>
+        <span>
+          <span class="brand__title">Звёздный приют</span>
+          <span class="brand__tagline">Ночи под тёмным небом</span>
+        </span>
+      </a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Открыть меню">
+      <label class="nav-burger" for="nav-toggle" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </label>
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="catalog.html">Каталог площадок</a></li>
+          <li><a class="nav__link" href="index.html#how-it-works">Как это работает</a></li>
+        </ul>
+        <div class="nav__actions" id="header-auth">
+          <a class="drafts-pill" href="booking.html">
+            <span>Мои брони</span>
+            <span class="drafts-pill__count" id="drafts-count">0</span>
+          </a>
+          <a class="btn btn--secondary" href="login.html">Войти</a>
+          <a class="btn btn--primary" href="registration.html" aria-current="page">Регистрация</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <div class="auth-card">
+      <h1 style="margin: 0;">Регистрация</h1>
+
+      <form id="registration-form" novalidate style="display: grid; gap: 12px;">
+        <div class="field">
+          <label class="field__label" for="reg-name">Имя</label>
+          <input class="field__input" id="reg-name" name="name" type="text" required minlength="2" pattern="[А-ЯЁA-Z][а-яёa-zА-ЯЁA-Z\- ]*" placeholder="Анна" aria-describedby="reg-name-error">
+          <span class="field__error" id="reg-name-error"></span>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="reg-email">E-mail</label>
+          <input class="field__input" id="reg-email" name="email" type="email" required placeholder="anna@example.com" aria-describedby="reg-email-error">
+          <span class="field__error" id="reg-email-error"></span>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="reg-phone">Телефон</label>
+          <input class="field__input" id="reg-phone" name="phone" type="tel" required pattern="\+7 \d{3} \d{3}-\d{2}-\d{2}" placeholder="+7 900 123-45-67" aria-describedby="reg-phone-error">
+          <span class="field__error" id="reg-phone-error"></span>
+        </div>
+
+        <div class="field">
+          <label class="field__label" for="reg-password">Пароль</label>
+          <input class="field__input" id="reg-password" name="password" type="password" required minlength="3" pattern="(?=.*[a-zа-яё])(?=.*[A-ZА-ЯЁ])(?=.*\d).{3,}" placeholder="Минимум 3 символа, Aa1" aria-describedby="reg-password-error">
+          <span class="field__error" id="reg-password-error"></span>
+        </div>
+
+        <div class="field">
+          <label class="choice">
+            <input id="reg-agree" name="agree" type="checkbox" required aria-describedby="reg-agree-error">
+            <span>Я согласен с правилами площадки</span>
+          </label>
+          <span class="field__error" id="reg-agree-error"></span>
+        </div>
+
+        <button class="btn btn--primary" type="submit">Зарегистрироваться</button>
+      </form>
+
+      <p style="margin: 0; text-align: center;">
+        Уже есть аккаунт? <a href="login.html">Войти</a>
+      </p>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__bottom">
+      <span>© 2026–2027 «Звёздный приют»</span>
+      <a href="index.html">На главную</a>
+    </div>
+  </footer>
+</body>
+</html>

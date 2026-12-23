@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UI-Kit — Звёздный приют</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+  <style>
+    .uk-block { padding: 24px 0; border-bottom: 1px solid var(--color-border); }
+    .uk-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-bottom: 12px; }
+    .uk-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+  </style>
+</head>
+<body>
+  <header class="header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="#161f33" stroke="#4f7cff" stroke-width="2"/>
+          <path d="M23 10a10 10 0 1 0 7 17 8 8 0 1 1-7-17Z" fill="#f2c14e"/>
+        </svg>
+        <span>
+          <span class="brand__title">Звёздный приют</span>
+          <span class="brand__tagline">Ночи под тёмным небом</span>
+        </span>
+      </a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Открыть меню">
+      <label class="nav-burger" for="nav-toggle" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </label>
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="catalog.html">Каталог площадок</a></li>
+          <li><a class="nav__link" href="index.html#how-it-works">Как это работает</a></li>
+        </ul>
+        <div class="nav__actions" id="header-auth">
+          <a class="drafts-pill" href="booking.html">
+            <span>Мои брони</span>
+            <span class="drafts-pill__count" id="drafts-count">0</span>
+          </a>
+          <a class="btn btn--secondary" href="login.html">Войти</a>
+          <a class="btn btn--primary" href="registration.html">Регистрация</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container page-section">
+    <h1>Справочник компонентов</h1>
+
+    <section class="uk-block">
+      <h2>Кнопки</h2>
+      <div class="uk-row">
+        <button type="button" class="btn btn--primary">Основная</button>
+        <button type="button" class="btn btn--primary is-hover">Hover</button>
+        <button type="button" class="btn btn--primary is-focus">Focus</button>
+        <button type="button" class="btn btn--primary is-active">Active</button>
+        <button type="button" class="btn btn--primary" disabled>Disabled</button>
+      </div>
+      <div class="uk-row">
+        <button type="button" class="btn btn--secondary">Второстепенная</button>
+        <button type="button" class="btn btn--secondary is-hover">Hover</button>
+        <button type="button" class="btn btn--secondary is-focus">Focus</button>
+        <button type="button" class="btn btn--secondary is-active">Active</button>
+        <button type="button" class="btn btn--secondary" disabled>Disabled</button>
+      </div>
+      <div class="uk-row">
+        <button type="button" class="btn btn--text">Текстовая</button>
+        <button type="button" class="btn btn--text is-hover">Hover</button>
+        <button type="button" class="btn btn--text is-focus">Focus</button>
+        <button type="button" class="btn btn--text is-active">Active</button>
+        <button type="button" class="btn btn--text" disabled>Disabled</button>
+      </div>
+      <div class="uk-row">
+        <button type="button" class="btn btn--danger">Опасная</button>
+        <button type="button" class="btn btn--danger is-hover">Hover</button>
+        <button type="button" class="btn btn--danger is-focus">Focus</button>
+        <button type="button" class="btn btn--danger is-active">Active</button>
+        <button type="button" class="btn btn--danger" disabled>Disabled</button>
+      </div>
+    </section>
+
+    <section class="uk-block">
+      <h2>Поля ввода, списки, флажки и переключатели</h2>
+      <div class="uk-grid">
+        <div class="field">
+          <label class="field__label" for="uk-1">Обычное</label>
+          <input class="field__input" id="uk-1" type="text" placeholder="Введите текст">
+        </div>
+        <div class="field">
+          <label class="field__label" for="uk-2">Фокус</label>
+          <input class="field__input is-focus" id="uk-2" type="text" value="Седло">
+        </div>
+        <div class="field">
+          <label class="field__label" for="uk-3">Корректное</label>
+          <input class="field__input is-valid" id="uk-3" type="email" value="demo@example.com">
+        </div>
+        <div class="field">
+          <label class="field__label" for="uk-4">Ошибка</label>
+          <input class="field__input is-invalid" id="uk-4" type="tel" value="+7 900" aria-invalid="true">
+          <span class="field__error">Неверный формат телефона</span>
+        </div>
+        <div class="field">
+          <label class="field__label" for="uk-5">Недоступное</label>
+          <input class="field__input" id="uk-5" type="text" value="Заблокировано" disabled>
+        </div>
+        <div class="field">
+          <label class="field__label" for="uk-6">Список</label>
+          <select class="field__input" id="uk-6">
+            <option>По цене</option>
+            <option>По названию</option>
+            <option>По классу неба</option>
+          </select>
+        </div>
+      </div>
+      <div class="uk-row" style="margin-top: 16px;">
+        <label class="choice"><input type="checkbox"> Флажок</label>
+        <label class="choice"><input type="checkbox" checked> Выбран</label>
+        <label class="choice"><input type="checkbox" disabled> Недоступен</label>
+        <label class="choice"><input type="radio" name="uk-r" checked> Вариант 1</label>
+        <label class="choice"><input type="radio" name="uk-r"> Вариант 2</label>
+        <label class="choice"><input type="radio" name="uk-r" disabled> Недоступен</label>
+      </div>
+    </section>
+
+    <section class="uk-block">
+      <h2>Бейджи</h2>
+      <div class="uk-row">
+        <span class="badge badge--bortle-1">Бортль 1</span>
+        <span class="badge badge--bortle-2">Бортль 2</span>
+        <span class="badge badge--bortle-3">Бортль 3</span>
+        <span class="badge badge--bortle-4">Бортль 4</span>
+        <span class="badge badge--bortle-5">Бортль 5</span>
+      </div>
+      <div class="uk-row">
+        <span class="badge badge--pending">Ожидает подтверждения</span>
+        <span class="badge badge--confirmed">Подтверждена</span>
+        <span class="badge badge--cancelled">Отменена</span>
+        <span class="badge badge--completed">Завершена</span>
+      </div>
+    </section>
+
+    <section class="uk-block">
+      <h2>Уведомления (Toast)</h2>
+      <div class="uk-grid">
+        <div class="toast toast--success" role="status">Успех: бронь добавлена в черновик.</div>
+        <div class="toast toast--error" role="alert">Ошибка: выбранная дата уже занята.</div>
+        <div class="toast" role="status">Информация: в эти ночи ожидается новолуние.</div>
+      </div>
+    </section>
+
+    <section class="uk-block">
+      <h2>Состояния списков</h2>
+      <div class="uk-grid">
+        <div class="state-box">
+          <div class="loader"></div>
+          <p>Загрузка данных…</p>
+        </div>
+        <div class="state-box">
+          <h3>Ничего не найдено</h3>
+          <p>Измените параметры фильтра.</p>
+        </div>
+        <div class="state-box">
+          <h3>Ошибка загрузки</h3>
+          <p>Не удалось получить список площадок.</p>
+          <button type="button" class="btn btn--primary">Повторить</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="uk-block">
+      <h2>Календарная сетка</h2>
+      <div class="calendar" style="max-width: 480px;">
+        <div class="calendar__head">
+          <button type="button" class="btn btn--secondary" aria-label="Назад">←</button>
+          <strong>Январь 2027</strong>
+          <button type="button" class="btn btn--secondary" aria-label="Вперёд">→</button>
+        </div>
+        <div class="calendar__grid">
+          <span class="calendar__weekday">Пн</span>
+          <span class="calendar__weekday">Вт</span>
+          <span class="calendar__weekday">Ср</span>
+          <span class="calendar__weekday">Чт</span>
+          <span class="calendar__weekday">Пт</span>
+          <span class="calendar__weekday">Сб</span>
+          <span class="calendar__weekday">Вс</span>
+          <button type="button" class="calendar__day calendar__day--past" disabled><span>4</span><span>🌖</span></button>
+          <button type="button" class="calendar__day calendar__day--today"><span>5</span><span>🌗</span></button>
+          <button type="button" class="calendar__day"><span>6</span><span>🌘</span></button>
+          <button type="button" class="calendar__day calendar__day--new-moon"><span>7</span><span>🌑</span></button>
+          <button type="button" class="calendar__day calendar__day--selected"><span>8</span><span>🌑</span></button>
+          <button type="button" class="calendar__day calendar__day--in-range"><span>9</span><span>🌒</span></button>
+          <button type="button" class="calendar__day calendar__day--selected"><span>10</span><span>🌒</span></button>
+          <button type="button" class="calendar__day"><span>11</span><span>🌒</span></button>
+          <button type="button" class="calendar__day calendar__day--booked" disabled><span>12</span><span>🌓</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="uk-block">
+      <h2>Модальное окно</h2>
+      <dialog class="modal modal--static" open aria-labelledby="uk-modal-title">
+        <div class="modal__head">
+          <h3 id="uk-modal-title" style="margin: 0;">Подтверждение действия</h3>
+          <button type="button" class="btn btn--text" aria-label="Закрыть">✕</button>
+        </div>
+        <div class="modal__body">
+          <p>Подтвердить оформление бронирования площадки?</p>
+        </div>
+        <div class="modal__foot">
+          <button type="button" class="btn btn--secondary">Отмена</button>
+          <button type="button" class="btn btn--primary">Подтвердить</button>
+        </div>
+      </dialog>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__bottom">
+      <span>© 2026–2027 «Звёздный приют»</span>
+      <a href="index.html">На главную</a>
+    </div>
+  </footer>
+</body>
+</html>

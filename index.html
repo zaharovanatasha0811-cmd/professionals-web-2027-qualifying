@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Звёздный приют — бронирование астрономических площадок</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <header class="header" id="site-header">
+    <div class="container header__inner">
+      <a class="brand" href="index.html">
+        <svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true">
+          <circle cx="20" cy="20" r="18" fill="#1b2230" stroke="#4a72d8" stroke-width="2"/>
+          <path d="M23 10a10 10 0 1 0 7 17 8 8 0 1 1-7-17Z" fill="#e0b84c"/>
+        </svg>
+        <span>
+          <span class="brand__title">Звёздный приют</span>
+          <span class="brand__tagline">Ночи под тёмным небом</span>
+        </span>
+      </a>
+      <input class="nav-toggle" type="checkbox" id="nav-toggle" aria-label="Открыть меню">
+      <label class="nav-burger" for="nav-toggle" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </label>
+      <nav class="nav" aria-label="Основная навигация">
+        <ul class="nav__list">
+          <li><a class="nav__link" href="catalog.html">Каталог площадок</a></li>
+          <li><a class="nav__link" href="index.html#how-it-works">Как это работает</a></li>
+        </ul>
+        <div class="nav__actions" id="header-auth">
+          <a class="drafts-pill" href="booking.html">
+            <span>Мои брони</span>
+            <span class="drafts-pill__count" id="drafts-count">0</span>
+          </a>
+          <a class="btn btn--secondary" href="login.html">Войти</a>
+          <a class="btn btn--primary" href="registration.html">Регистрация</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero-section">
+      <div class="container info-section">
+        <div class="info-text-block order-mobile-1">
+          <h1>Звёздный приют</h1>
+          <p>Бронируйте ночи наблюдений за звёздным небом на удалённых астрономических площадках вдали от городской засветки. Выбирайте тёмное небо по шкале Бортля и планируйте поездки на новолуние.</p>
+          <a class="btn btn--primary" href="catalog.html">Выбрать площадку</a>
+        </div>
+
+        <div class="image-wrapper order-mobile-2">
+          <picture>
+            <source media="(max-width: 960px)" srcset="media/images/hero-night-960.jpg">
+            <img class="responsive-img" src="media/images/hero-night.jpg" srcset="media/images/hero-night-960.jpg 960w, media/images/hero-night.jpg 1920w" sizes="(max-width: 768px) 100vw, 50vw" alt="Звёздное небо над горами" width="960" height="640">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <div class="moon-box">
+          <div class="moon-box__left">
+            <div>
+              <h2 style="margin-bottom: 4px;">Ближайшее новолуние</h2>
+              <p style="margin: 0;">Идеальное время для наблюдений и астрофотографии</p>
+            </div>
+          </div>
+          <div>
+            <strong id="next-new-moon-date" style="display: block; font-size: 1.2rem;">7 января 2027</strong>
+            <span id="next-new-moon-illum">Освещённость Луны: 1%</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2>Популярные площадки</h2>
+        <div class="grid-3" id="popular-sites">
+          <article class="site-card">
+            <div class="site-card__media">
+              <img class="site-card__img" src="media/images/sedlo.jpg" alt="Обсерватория Седло" width="640" height="480" loading="lazy">
+              <span class="badge badge--bortle-2 site-card__badge">Бортль 2</span>
+            </div>
+            <div class="site-card__body">
+              <h3>Обсерватория «Седло»</h3>
+              <p class="site-card__meta">Карачаево-Черкесия · 2100 м</p>
+              <div class="site-card__footer">
+                <span class="site-card__price">от 6 500 ₽/ночь</span>
+                <div class="site-card__actions">
+                  <a class="btn btn--secondary" href="site.html?id=1">Подробнее</a>
+                  <a class="btn btn--primary" href="site.html?id=1#booking-form">Забронировать</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="site-card">
+            <div class="site-card__media">
+              <img class="site-card__img" src="media/images/olkhon.jpg" alt="Байкальский мыс" width="640" height="480" loading="lazy">
+              <span class="badge badge--bortle-2 site-card__badge">Бортль 2</span>
+            </div>
+            <div class="site-card__body">
+              <h3>Байкальский мыс</h3>
+              <p class="site-card__meta">Иркутская область · 492 м</p>
+              <div class="site-card__footer">
+                <span class="site-card__price">от 5 800 ₽/ночь</span>
+                <div class="site-card__actions">
+                  <a class="btn btn--secondary" href="site.html?id=4">Подробнее</a>
+                  <a class="btn btn--primary" href="site.html?id=4#booking-form">Забронировать</a>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="site-card">
+            <div class="site-card__media">
+              <img class="site-card__img" src="media/images/breeze.jpg" alt="Бухта Тихий ветер" width="640" height="480" loading="lazy">
+              <span class="badge badge--bortle-3 site-card__badge">Бортль 3</span>
+            </div>
+            <div class="site-card__body">
+              <h3>Бухта «Тихий ветер»</h3>
+              <p class="site-card__meta">Приморский край · 64 м</p>
+              <div class="site-card__footer">
+                <span class="site-card__price">от 4 900 ₽/ночь</span>
+                <div class="site-card__actions">
+                  <a class="btn btn--secondary" href="site.html?id=8">Подробнее</a>
+                  <a class="btn btn--primary" href="site.html?id=8#booking-form">Забронировать</a>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section" id="how-it-works">
+      <div class="container">
+        <h2>Как это работает</h2>
+        <div class="grid-3">
+          <article class="info-card">
+            <h3>Выбор площадки</h3>
+            <p>Подберите место по классу неба, цене, типу рельефа и наличию телескопа.</p>
+          </article>
+          <article class="info-card">
+            <h3>Выбор даты</h3>
+            <p>Выберите ночи в календаре с фазами Луны и сразу получите расчёт стоимости.</p>
+          </article>
+          <article class="info-card">
+            <h3>Бронь</h3>
+            <p>Оформите черновик в личном кабинете и отслеживайте статус поездки.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="page-section">
+      <div class="container">
+        <h2>Что можно увидеть</h2>
+        <div class="grid-4">
+          <article class="info-card">
+            <img class="info-card__img" src="media/images/andromeda.jpg" alt="Галактика Андромеды" width="400" height="300" loading="lazy">
+            <h3>Галактика Андромеды</h3>
+            <p>Ближайшая крупная спиральная галактика, видимая на тёмном небе без оптики.</p>
+          </article>
+          <article class="info-card">
+            <img class="info-card__img" src="media/images/hero-lake-960.jpg" alt="Млечный Путь" width="400" height="300" loading="lazy">
+            <h3>Млечный Путь</h3>
+            <p>Яркая полоса нашей галактики в летние безлунные ночи.</p>
+          </article>
+          <article class="info-card">
+            <img class="info-card__img" src="media/images/sedlo-1.jpg" alt="Туманность Ориона" width="400" height="300" loading="lazy">
+            <h3>Туманность Ориона</h3>
+            <p>Зимняя область звездообразования, отлично различимая в телескоп.</p>
+          </article>
+          <article class="info-card">
+            <img class="info-card__img" src="media/images/kurai-1.jpg" alt="Персеиды" width="400" height="300" loading="lazy">
+            <h3>Поток Персеиды</h3>
+            <p>Августовский звездопад вдали от городских огней.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer__grid">
+        <div>
+          <strong>Звёздный приют</strong>
+          <p style="margin-top: 8px;">Сервис бронирования ночей наблюдений за небом на удалённых астрономических площадках.</p>
+        </div>
+        <div>
+          <strong>Навигация</strong>
+          <ul class="footer__list">
+            <li><a href="catalog.html">Каталог площадок</a></li>
+            <li><a href="index.html#how-it-works">Как это работает</a></li>
+            <li><a href="my-bookings.html">Мои брони</a></li>
+            <li><a href="ui-kit.html">UI-Kit</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong>Контакты</strong>
+          <ul class="footer__list">
+            <li>hello@star-shelter.example</li>
+            <li>+7 (800) 555-01-99</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer__bottom">
+        <span>© 2026–2027 «Звёздный приют»</span>
+        <span>Учебный прототип</span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
